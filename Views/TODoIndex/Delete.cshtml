@@ -1,0 +1,19 @@
+﻿@model To_Do_List_App.Models.ToDoModel
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h2>Delete Task</h2>
+
+<div>
+    <h4>@Model.Title</h4>
+    <p>Status: @(Model.IsComplete? "Completed" : "Pending")</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
